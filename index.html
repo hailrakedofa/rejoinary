@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Rejoinary · Day planner</title><link rel="stylesheet" href="app.css"><link rel="icon" href="mark.svg"><script defer src="engine.js"></script><script defer src="app.js"></script></head><body>
+<a href="#main" class="skip">Skip to day plan</a>
+<header class="top"><div class="top-inner"><div class="brand"><img src="mark.svg" width="30" height="30" alt=""><span>Rejoinary</span></div>
+<nav aria-label="Workspace"><button data-act="desk" class="nav">Day plan</button><button data-act="archive" class="nav">Daybook</button><button data-act="backup" class="nav">Backup</button></nav>
+<div class="tools"><span class="storage" id="status">On this device</span><button class="help" data-act="guide">Help</button></div></div></header>
+<main id="main" tabindex="-1"><div id="warning" role="alert"></div><div id="view"></div></main>
+<dialog id="sheet" aria-labelledby="sheet-title"><form id="form"><div class="dialoghead"><h2 id="sheet-title" tabindex="-1"></h2><button type="button" aria-label="Close dialog" data-act="close" class="x">×</button></div><div id="fields"></div><p id="error" role="alert"></p><div class="actions" id="actions"></div></form></dialog>
+<div id="notice" class="toast" role="status" aria-live="polite"></div><noscript>Enable JavaScript to open this local planner.</noscript></body></html>

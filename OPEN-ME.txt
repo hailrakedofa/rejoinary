@@ -1,0 +1,8 @@
+REJOINARY 0.3.0-dev.1
+Extract the entire folder. Open index.html in Chrome or Edge.
+Choose "Add my first task" or explore "Try a sample day" → "Repair my day".
+No installation, network account, runtime or command is needed.
+
+Keep the folder in the same place. Export backups before moving it.
+Запуск: распакуйте всю папку и откройте index.html. «Try a sample day»
+открывает отдельный пример, он не меняет ваши собственные планы.
