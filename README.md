@@ -11,7 +11,9 @@ Rejoinary is a private, account-free planner for people balancing individual wor
 3. **Preview**: both appointments stay at 14:30 and 16:15. You can still schedule the proposal, but the 45-minute monthly budget review has no continuous slot. Apply or cancel; **Undo last change** restores the before state.
 4. Exit the example and enter your own hours, time estimates and appointments. The example never touches your real plans.
 
-**Coming back tomorrow:** carry unfinished work and return notes to another day; create recurring school pickups, classes, admin or focused work in the next four weeks. Preview the dates first. Existing plans are never overwritten.
+**Coming back tomorrow:** choose **Carry forward → Preview destination** before moving unfinished work. See exactly where it will fit, which existing tasks move or lose their slots, and which work stays in the queue. **Change date or tasks** keeps your selection; **Cancel** leaves both dates alone. In **Can’t fit today**, **Find another day for this work** starts with just the unscheduled tasks selected.
+
+[See a worked carry-forward example and screenshot](docs/carry-forward.md). To repeat school pickups or classes instead of moving them, use **Repeat routine**: it previews up to four weeks and skips already planned dates.
 
 ## How the parts fit together
 - **Day plan:** use the monthly calendar or **Change date** to choose a day. **Agenda** shows exact time slots, immovable items, gaps and any overflow; edit a task directly on its row. **Task queue** also includes completed work. The time strip is scaled to the actual working window; the orange line is the planning point, not a live timer. Essential work is considered before normal and optional work. Equal priority uses entry order.
@@ -31,7 +33,7 @@ Browser storage belongs to the current origin/path and browser profile. Private 
 - [Data model, privacy and scheduling](docs/architecture.md)
 - [Test results & coverage limits](docs/qa.md)
 - [Next milestones](docs/roadmap.md)
-- Node 18+: `node --test tests/core.test.js` (no npm install needed).
-- Optional browser acceptance: `CHROMIUM=/path/to/chromium python tests/browser.py` on a test machine with Python Playwright already installed. Run the same command with `tests/timetable.py` for the date navigator, ruler, queue and print tests. Use `tests/focus.py` for contrast of actual keyboard focus rings across desktop and narrow layouts. Screenshots/logs are in the companion QA bundle.
+- Node 18+: `node --test tests/core.test.js tests/carry.test.js` (no npm install needed).
+- Optional browser acceptance: `CHROMIUM=/path/to/chromium python tests/browser.py` on a test machine with Python Playwright already installed. Run the same command with `tests/timetable.py` for the date navigator, ruler, queue and print tests. Use `tests/focus.py` for contrast of actual keyboard focus rings across desktop and narrow layouts. Run `tests/carry_ui.py` for the two-date preview, back/cancel, save, undo and stale-tab checks. Screenshots are in the companion QA bundle.
 
-Version 0.2.1. MIT licensed. No telemetry, remote assets or accounts.
+Development candidate 0.3.0-dev.1. MIT licensed. No telemetry, remote assets or accounts.

@@ -34,8 +34,39 @@ let before=plan(d),after=plan(next);let old=new Map(before.slots.map(s=>[s.id,s]
 // Advancing a specific day's marker is explicit. The UI supplies the clock only for the current date.
 function checkpoint(d,marker){req(n(marker,d.cursor,d.end),'The planning point cannot move backwards or beyond closing time.');let v=clone(d);v.cursor=marker;return v}
 function finish(d,id,marker=null){let v=marker===null?clone(d):checkpoint(d,marker),t=v.tasks.find(t=>t.id===id);req(t&&t.left>0,'Choose an unfinished task.');t.left=0;return v}
-function move(w,to,ids){
-req(dateOK(to)&&to>w.selected,'Choose a later date.');const v=clone(w),src=v.days[v.selected];const dest=v.days[to]||(v.days[to]=blank());const wanted=new Set(ids),batch=src.tasks.filter(t=>wanted.has(t.id)&&t.left);req(batch.length&&batch.length===wanted.size,'Select unfinished work to carry forward.');const taken=new Set([...dest.tasks,...dest.anchors].map(t=>t.id));for(let t of batch){let id=t.id,i=1;while(taken.has(id))id=t.id.slice(0,53)+'-m'+i++;taken.add(id);dest.tasks.push({...t,id})}src.tasks=src.tasks.filter(t=>!wanted.has(t.id));v.selected=to;return validate(v)}
+// Prepare one transaction. Track ids explicitly: identical titles and ids colliding
+// with earlier moved entries are both valid, and must not mislabel a preview.
+function prepareMove(w,to,ids){
+ req(dateOK(to)&&to>w.selected,'Choose a later date.');
+ req(Array.isArray(ids)&&ids.length,'Select unfinished work to carry forward.');
+ const wanted=new Set(ids),v=clone(w),src=v.days[v.selected],dest=v.days[to]||(v.days[to]=blank());
+ const batch=src.tasks.filter(t=>wanted.has(t.id)&&t.left);
+ req(batch.length===wanted.size,'Select unfinished work to carry forward.');
+ const taken=new Set([...dest.tasks,...dest.anchors].map(t=>t.id)),transfers=[];
+ for(const t of batch){
+  let id=t.id,i=1;while(taken.has(id))id=t.id.slice(0,53)+'-m'+i++;
+  taken.add(id);dest.tasks.push({...t,id});transfers.push({sourceId:t.id,id,title:t.title,left:t.left});
+ }
+ src.tasks=src.tasks.filter(t=>!wanted.has(t.id));v.selected=to;
+ return {next:validate(v),transfers};
+}
+function move(w,to,ids){return prepareMove(w,to,ids).next}
+function previewMove(w,to,ids){
+ const {next,transfers}=prepareMove(w,to,ids),dest=w.days[to]||blank();
+ const slotsById=p=>new Map(p.slots.map(s=>[s.id,s]));
+ const proposed=plan(next.days[to]),before=slotsById(plan(dest)),after=slotsById(proposed);
+ // Windows are chronological; in a tie, report the first maximum.
+ const largestGap=proposed.windows.reduce((best,win)=>!best||win[1]-win[0]>best[1]-best[0]?win:best,null);
+ const incoming=transfers.map(t=>({...t,slot:after.get(t.id)||null}));
+ const changed=[];let stillWaiting=0;
+ for(const t of dest.tasks){
+  if(!t.left)continue;
+  const was=before.get(t.id)||null,now=after.get(t.id)||null;
+  if(!was&&!now)stillWaiting++;
+  if(was?.from!==now?.from||was?.to!==now?.to)changed.push({id:t.id,title:t.title,was,now});
+ }
+ return {next,incoming,changed,stillWaiting,largestGap,existing:!!w.days[to]};
+}
 function repeat(w,{start,end,weekdays,ids}){
 req(dateOK(start)&&dateOK(end)&&start>w.selected&&end>=start&&end<=addDate(start,27),'Choose up to 28 days after the source date.');
 req(Array.isArray(weekdays)&&weekdays.length&&weekdays.every(x=>n(x,0,6)),'Choose at least one weekday.');
@@ -45,5 +76,5 @@ for(let k=start;k<=end;k=addDate(k,1)){if(!weekdays.includes(new Date(k+'T12:00:
 v.days[k]={start:source.start,end:source.end,cursor:source.start,anchors:clone(source.anchors.filter(a=>picked.has(a.id))),tasks:source.tasks.filter(t=>picked.has(t.id)).map(t=>({...t,left:t.estimate,note:''}))};copied.push(k)}
 validate(v);return {next:v,copied,skipped}}
 function demo(key){let w=workspace(key),d=w.days[key];Object.assign(d,{start:780,cursor:780,end:1020,anchors:[{id:'review',title:'Design review',from:870,to:900},{id:'pickup',title:'School pickup',from:975,to:995}],tasks:[['proposal','Finish the client proposal',65,0],['forms','Submit school forms',25,0],['budget','Review the monthly budget',45,1],['notes','Summarize interview notes',25,1],['receipts','Sort receipts',20,2]].map(([id,title,estimate,priority])=>({id,title,estimate,left:estimate,priority,note:''}))});return w}
-const api={validate,plan,revise,checkpoint,finish,move,repeat,blank,workspace,parse,clone,hm,minutes,addDate,dayKey,demo,dateOK};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.Rejoinary=api;
+const api={validate,plan,revise,checkpoint,finish,move,previewMove,repeat,blank,workspace,parse,clone,hm,minutes,addDate,dayKey,demo,dateOK};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.Rejoinary=api;
 })(globalThis);

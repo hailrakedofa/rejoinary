@@ -9,3 +9,16 @@ dialog{color:var(--ink);width:min(530px,calc(100% - 24px));max-height:90dvh;over
 
 /* Keyboard focus sits on the dark toolbar here, unlike the light form surfaces. */
 .top button:focus-visible{outline-color:#ffce98}
+
+/* Carry forward: put the destination's actual clock times next to the affected work. */
+.carry-meta{color:var(--muted);font-variant-numeric:tabular-nums}
+.carry-conflict{border-left:3px solid var(--accent);padding:7px 10px;color:#713610;background:#faf3e9;margin:12px 0}
+.carry-group{margin-top:18px}.carry-group h3{font-size:15px;margin:0 0 4px}
+.carry-list{padding:0;margin:0;list-style:none;border-top:1px solid var(--line)}
+.carry-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:5px 14px;padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-size:14px}
+.carry-list small{display:block;color:var(--muted)}.carry-time{font-variant-numeric:tabular-nums}.carry-miss{color:#783c17;font-weight:650}
+.carry-foot{margin-top:15px;font-size:14px}.offgrid>button{margin-top:6px}
+@media(max-width:360px){.carry-list li{grid-template-columns:minmax(0,1fr);gap:1px}}
+
+/* A non-interactive title receives focus on the review step; distinguish it from a button. */
+.dialoghead h2[tabindex="-1"]:focus-visible{outline:none;box-shadow:inset 3px 0 var(--accent);padding-inline-start:9px}

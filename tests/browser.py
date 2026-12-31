@@ -31,7 +31,7 @@ def run():
    enter('+ Fixed time');label('Appointment').fill('Impossible overlap');label('From').fill('10:15');label('To').fill('10:50');enter('Save appointment');assert 'overlap' in page.locator('#error').inner_text();enter('Cancel')
    page.reload();assert page.get_by_text('<script>literal title</script>',exact=True).count()==1;assert page.get_by_text('Keep 10 AM',exact=True).count()==1
    enter('Repair my day');label('Interruption started at').fill('09:05');label('Work you paused').select_option(index=1);label('Minutes already worked on this task').fill('5');label('Where to pick up (optional)').fill('Open the revised table');enter('Preview changes');enter('Apply repair')
-   enter('Carry forward');nextdate=label('Destination date').input_value();enter('Move selected work');enter('Task queue');assert page.get_by_text('Open the revised table',exact=False).is_visible();assert '40m remaining' in page.locator('.task').inner_text();assert page.get_by_text('Keep 10 AM',exact=True).count()==0
+   enter('Carry forward');nextdate=label('Destination date').input_value();enter('Preview destination');enter('Move selected work');enter('Task queue');assert page.get_by_text('Open the revised table',exact=False).is_visible();assert '40m remaining' in page.locator('.task').inner_text();assert page.get_by_text('Keep 10 AM',exact=True).count()==0
    enter('Backup')
    with page.expect_download() as dl:enter('Download backup')
    backup=Path(temp)/'plan.json';dl.value.save_as(backup);data=json.loads(backup.read_text());assert data['selected']==nextdate and len(data['days'])==2

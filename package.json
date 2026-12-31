@@ -1,1 +1,1 @@
-{"name":"rejoinary","version":"0.2.1","private":true,"type":"commonjs","scripts":{"test":"node --test tests/core.test.js"}}
+{"name":"rejoinary","version":"0.3.0-dev.1","private":true,"type":"commonjs","scripts":{"test":"node --test tests/core.test.js tests/carry.test.js"}}
